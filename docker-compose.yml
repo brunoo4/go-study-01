@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    container_name: go-study-01-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-go-study-01}
+      POSTGRES_PASSWORD: ${DB_PASS:-go-study-01}
+      POSTGRES_DB: ${DB_NAME:-go-study-01}
+    ports:
+      - "5432:5432"
+    volumes:
+      - workspace_01_pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-go-study-01} -d ${DB_NAME:-go-study-01}",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  workspace_01_pg:
